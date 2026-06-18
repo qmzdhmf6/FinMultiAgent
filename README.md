@@ -69,7 +69,7 @@ DEEPSEEK_API_KEY=sk-your_key_here
 ```
 DeepSeek 便宜（约 ¥1/百万token），注册即送额度。
 
-**方案B：本地模式 (无需API key，需要4060+显卡)**
+**方案B：本地模式 (无需API key，需要8GB+显存的显卡)**
 ```bash
 # 安装 Ollama
 # Windows/Mac: https://ollama.com 下载安装

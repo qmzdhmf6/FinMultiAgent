@@ -37,7 +37,7 @@ class Settings(BaseSettings):
 
     # ─── 本地模型 (Ollama) ─────────────────────────
     ollama_base_url: str = "http://localhost:11434"
-    ollama_model: str = "qwen2.5:7b"  # 4060 8GB 可运行
+    ollama_model: str = "qwen2.5:7b"  # 8GB+ 显存可运行
     ollama_embedding_model: str = "nomic-embed-text"
 
     # ─── 代理配置 ──────────────────────────────────

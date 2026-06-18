@@ -24,7 +24,7 @@ services:
     restart: unless-stopped
 
   # ─── Ollama 本地模型 (可选, 需要GPU) ──────
-  # 有4060显卡时取消注释以下内容:
+  # 有NVIDIA显卡时取消注释以下内容:
   # ollama:
   #   image: ollama/ollama:latest
   #   container_name: finma-ollama
