@@ -1,13 +1,13 @@
 # 📊 FinMultiAgent — 金融研报多智能体协作系统
 
-> AI-powered financial research with multi-agent debate — 为简历而生的LLM应用开发项目
+> AI-powered financial research with multi-agent debate — 4 analysts, real-time data, one report
 
 ## 🎯 项目亮点
 
 - **4个AI分析师智能体**：价值投资者、成长股猎手、技术分析师、宏观经济学家
 - **交叉辩论机制**：分析师互相质疑与回应，发现分歧和共识
 - **RAG增强**：实时检索最新财报、新闻、行情数据
-- **混合模型架构**：百炼Qwen-Max(主力) + 本地Ollama(辅助) + 可选Claude(增强)
+- **混合模型架构**：云端API(DeepSeek/OpenAI) + 本地Ollama，自动切换
 - **流式实时交互**：WebSocket推送辩论全过程
 - **现代技术栈**：FastAPI + Vue 3 + LangGraph + ChromaDB + Docker
 
@@ -99,8 +99,8 @@ cd backend
 pip install poetry
 poetry install
 
-# 配置环境变量 (已预配置百炼API Key)
-cp .env.example .env
+# 配置环境变量
+cp .env.example .env   # 编辑 .env 填入你的 Key
 
 # 启动FastAPI
 uvicorn app.main:app --reload --port 8000
@@ -168,4 +168,4 @@ docker-compose up -d
 
 ## ⚠️ 免责声明
 
-本项目仅供**学习、研究和简历展示**使用。系统生成的研报由 AI 模型自动产出，**不构成任何投资建议**，不对其准确性、完整性做任何保证。使用者基于研报做出的任何投资决策，**风险自担**。投资有风险，入市需谨慎。
+本项目仅供**学习和研究**使用。系统生成的研报由 AI 模型自动产出，**不构成任何投资建议**，不对其准确性、完整性做任何保证。使用者基于研报做出的任何投资决策，**风险自担**。投资有风险，入市需谨慎。
