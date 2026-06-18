@@ -1,0 +1,81 @@
+services:
+  # ─── PostgreSQL 数据库 ────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: finma-postgres
+    environment:
+      POSTGRES_USER: finma
+      POSTGRES_PASSWORD: finma123
+      POSTGRES_DB: finma
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # ─── Redis 缓存 ───────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: finma-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  # ─── Ollama 本地模型 (可选, 需要GPU) ──────
+  # 有4060显卡时取消注释以下内容:
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: finma-ollama
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: 1
+  #             capabilities: [gpu]
+  #   restart: unless-stopped
+
+  # ─── FastAPI 后端 ─────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: finma-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://finma:finma123@postgres:5432/finma
+      - REDIS_URL=redis://redis:6379/0
+      - BAILIAN_API_KEY=${BAILIAN_API_KEY:-}
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - PROXY_URL=${PROXY_URL:-}
+      - DEBUG=false
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - chroma_data:/app/chroma_data
+    restart: unless-stopped
+
+  # ─── Vue 前端 (开发模式直接本地启动即可) ──
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #   container_name: finma-frontend
+  #   ports:
+  #     - "5173:80"
+  #   depends_on:
+  #     - backend
+
+volumes:
+  postgres_data:
+  redis_data:
+  chroma_data:
+  ollama_data:
